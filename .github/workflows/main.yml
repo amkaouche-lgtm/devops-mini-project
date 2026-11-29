@@ -16,8 +16,17 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
+      - name: Login to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
       - name: Build Docker image
-        run: docker compose build
+        run: docker build -t ghcr.io/amkaouche-lgtm/devops-mini-project:latest .
+      - name: Push image to GHCR
+        run: docker push ghcr.io/amkaouche-lgtm/devops-mini-project:latest
       - name: Deploy
         run: docker compose up -d
       - name: Test application
