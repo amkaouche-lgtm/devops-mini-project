@@ -18,4 +18,4 @@ jobs:
       - name: Deploy
         run: docker compose up -d
       - name: Test application
-        curl http://localhost:9999
+        run: curl http://localhost:8081
