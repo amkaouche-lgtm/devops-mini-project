@@ -1,5 +1,5 @@
 services:
   web:
-    build: .
+    image: ghcr.io/amkaouche-lgtm/devops-mini-project:latest
     ports:
       - "8081:80"
