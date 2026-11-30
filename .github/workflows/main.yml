@@ -8,6 +8,7 @@ on:
 permissions:
   contents: read
   packages: write
+
 jobs:
   docker-build:
     runs-on: ubuntu-latest
@@ -24,10 +25,19 @@ jobs:
           password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Build Docker image
-        run: docker build -t ghcr.io/amkaouche-lgtm/devops-mini-project:latest .
-      - name: Push image to GHCR
+        run: |
+          docker build \
+            -t ghcr.io/amkaouche-lgtm/devops-mini-project:${{ github.sha }} \
+            -t ghcr.io/amkaouche-lgtm/devops-mini-project:latest .
+
+      - name: Push versioned image
+        run: docker push ghcr.io/amkaouche-lgtm/devops-mini-project:${{ github.sha }}
+
+      - name: Push latest image
         run: docker push ghcr.io/amkaouche-lgtm/devops-mini-project:latest
+
       - name: Deploy
         run: docker compose up -d
+
       - name: Test application
         run: curl http://localhost:8081
